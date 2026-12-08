@@ -20,7 +20,7 @@ class InvoiceViewModelFactory(
                 database.productDao(),
                 database.shopDao(),
                 database.invoiceItemDao()
-            )
+           database.companyDao() )
 
             @Suppress("UNCHECKED_CAST")
             return InvoiceViewModel(repository) as T
