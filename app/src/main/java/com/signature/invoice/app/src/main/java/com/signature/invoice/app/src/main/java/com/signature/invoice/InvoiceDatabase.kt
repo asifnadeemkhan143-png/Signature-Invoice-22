@@ -7,13 +7,21 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [InvoiceEntity::class],
+    entities = [
+        InvoiceEntity::class,
+        ProductEntity::class,
+        ShopEntity::class
+    ],
     version = 1,
     exportSchema = false
 )
 abstract class InvoiceDatabase : RoomDatabase() {
 
     abstract fun invoiceDao(): InvoiceDao
+
+    abstract fun productDao(): ProductDao
+
+    abstract fun shopDao(): ShopDao
 
     companion object {
         @Volatile
