@@ -1,4 +1,3 @@
-
 package com.signature.invoice
 
 import androidx.lifecycle.ViewModel
@@ -17,6 +16,12 @@ class InvoiceViewModel(
         emptyList()
     )
 
+    val company = repository.getCompany().stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        null
+    )
+
     fun saveInvoice(invoice: InvoiceEntity) {
         viewModelScope.launch {
             repository.saveInvoice(invoice)
@@ -32,6 +37,12 @@ class InvoiceViewModel(
     fun deleteInvoice(invoice: InvoiceEntity) {
         viewModelScope.launch {
             repository.deleteInvoice(invoice)
+        }
+    }
+
+    fun saveCompany(company: CompanyEntity) {
+        viewModelScope.launch {
+            repository.saveCompany(company)
         }
     }
 }
