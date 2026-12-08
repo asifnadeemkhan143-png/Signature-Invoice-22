@@ -19,7 +19,9 @@ private val companyDao: CompanyDao) {
 
     suspend fun updateInvoice(invoice: InvoiceEntity) {
         invoiceDao.update(invoice)
-    }
+  fun getCompany() = companyDao.getCompany()
+
+suspend fun saveCompany(company: CompanyEntity) = companyDao.saveCompany(company)  }
 
     suspend fun deleteInvoice(invoice: InvoiceEntity) {
         invoiceDao.delete(invoice)
