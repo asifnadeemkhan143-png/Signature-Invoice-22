@@ -10,7 +10,8 @@ import androidx.room.RoomDatabase
     entities = [
         InvoiceEntity::class,
         ProductEntity::class,
-        ShopEntity::class
+        ShopEntity::class,
+        InvoiceItemEntity::class
     ],
     version = 1,
     exportSchema = false
@@ -18,10 +19,9 @@ import androidx.room.RoomDatabase
 abstract class InvoiceDatabase : RoomDatabase() {
 
     abstract fun invoiceDao(): InvoiceDao
-
     abstract fun productDao(): ProductDao
-
     abstract fun shopDao(): ShopDao
+    abstract fun invoiceItemDao(): InvoiceItemDao
 
     companion object {
         @Volatile
@@ -34,7 +34,6 @@ abstract class InvoiceDatabase : RoomDatabase() {
                     InvoiceDatabase::class.java,
                     "signature_invoice_database"
                 ).build()
-
                 INSTANCE = instance
                 instance
             }
