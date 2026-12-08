@@ -8,7 +8,7 @@ class InvoiceRepository(
     private val productDao: ProductDao,
     private val shopDao: ShopDao,
     private val invoiceItemDao: InvoiceItemDao
-) {
+private val companyDao: CompanyDao) {
     fun getAllInvoices(): Flow<List<InvoiceEntity>> {
         return invoiceDao.getAllInvoices()
     }
