@@ -8,10 +8,12 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [
-        InvoiceEntity::class,
-        ProductEntity::class,
-        ShopEntity::class,
-        InvoiceItemEntity::class
+  InvoiceEntity::class,
+  ProductEntity::class,
+  ShopEntity::class,
+  InvoiceItemEntity::class,
+  CompanyEntity::class
+
     ],
     version = 1,
     exportSchema = false
