@@ -7,27 +7,34 @@ class InvoiceRepository(
     private val invoiceDao: InvoiceDao,
     private val productDao: ProductDao,
     private val shopDao: ShopDao,
-    private val invoiceItemDao: InvoiceItemDao
-private val companyDao: CompanyDao) {
-    fun getAllInvoices(): Flow<List<InvoiceEntity>> {
-        return invoiceDao.getAllInvoices()
-    }
+    private val invoiceItemDao: InvoiceItemDao,
+    private val companyDao: CompanyDao
+) {
 
-    suspend fun saveInvoice(invoice: InvoiceEntity): Long {
-        return invoiceDao.insert(invoice)
-    }
+    fun getAllInvoices(): Flow<List<InvoiceEntity>> =
+        invoiceDao.getAllInvoices()
 
-    suspend fun updateInvoice(invoice: InvoiceEntity) {
-        invoiceDao.update(invoice)
-  fun getCompany() = companyDao.getCompany()
+    suspend fun saveInvoice(invoice: InvoiceEntity): Long =
+        invoiceDao.insertInvoice(invoice)
 
-suspend fun saveCompany(company: CompanyEntity) = companyDao.saveCompany(company)  }
+    suspend fun updateInvoice(invoice: InvoiceEntity) =
+        invoiceDao.updateInvoice(invoice)
 
-    suspend fun deleteInvoice(invoice: InvoiceEntity) {
-        invoiceDao.delete(invoice)
-    }
+    suspend fun deleteInvoice(invoice: InvoiceEntity) =
+        invoiceDao.deleteInvoice(invoice)
 
-    fun getAllProducts() = productDao.getAllProducts()
+    fun getCompany() = companyDao.getCompany()
+
+    suspend fun saveCompany(company: CompanyEntity) =
+        companyDao.saveCompany(company)
+
+    fun getAllProducts() = productDao.getAll()
 
     fun getAllShops() = shopDao.getAllShops()
+
+    suspend fun saveProduct(product: ProductEntity) =
+        productDao.insert(product)
+
+    suspend fun saveShop(shop: ShopEntity) =
+        shopDao.insert(shop)
 }
