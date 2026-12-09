@@ -8,5 +8,8 @@ import androidx.room.PrimaryKey
 data class ShopEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val shopName: String
+    val shopName: String,
+    val ownerName: String = "",
+    val phone: String = "",
+    val address: String = ""
 )
