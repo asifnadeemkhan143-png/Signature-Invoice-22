@@ -8,23 +8,18 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalContext
-import kotlinx.coroutines.launch
 
 @Composable
-fun ProductSettingsScreen() {
-    val context = LocalContext.current
-    val database = remember {
-        InvoiceDatabase.getDatabase(context)
-    }
-    val scope = rememberCoroutineScope()
+fun ProductSettingsScreen(
+    viewModel: InvoiceViewModel
+) {
+    val products by viewModel.products.collectAsState()
 
     var name by remember { mutableStateOf("") }
     var rate by remember { mutableStateOf("") }
-
-    val products by database.productDao()
-        .getAll()
-        .collectAsState(initial = emptyList())
+    var editingProduct by remember {
+        mutableStateOf<ProductEntity?>(null)
+    }
 
     Column(
         modifier = Modifier
@@ -36,6 +31,8 @@ fun ProductSettingsScreen() {
             style = MaterialTheme.typography.headlineSmall
         )
 
+        Spacer(Modifier.height(12.dp))
+
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
@@ -46,48 +43,86 @@ fun ProductSettingsScreen() {
         OutlinedTextField(
             value = rate,
             onValueChange = { rate = it },
-            label = { Text("Default Rate") },
+            label = { Text("Default Rate (PKR)") },
             modifier = Modifier.fillMaxWidth()
         )
 
         Button(
             onClick = {
                 val price = rate.toDoubleOrNull()
+
                 if (name.isNotBlank() && price != null && price >= 0) {
-                    scope.launch {
-                        database.productDao().insert(
+                    val product = editingProduct
+
+                    if (product == null) {
+                        viewModel.saveProduct(
                             ProductEntity(
-                                name = name,
+                                name = name.trim(),
                                 defaultRate = price
                             )
                         )
-                        name = ""
-                        rate = ""
+                    } else {
+                        viewModel.updateProduct(
+                            product.copy(
+                                name = name.trim(),
+                                defaultRate = price
+                            )
+                        )
                     }
+
+                    name = ""
+                    rate = ""
+                    editingProduct = null
                 }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Save Product")
+            Text(
+                if (editingProduct == null) "Save Product"
+                else "Update Product"
+            )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(Modifier.height(16.dp))
 
         Text("Saved Products")
 
         LazyColumn {
-            items(products) { product ->
+            items(products, key = { it.id }) { product ->
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
+                    Column(Modifier.padding(12.dp)) {
                         Text(product.name)
                         Text("Rs. ${product.defaultRate}")
+
+                        Row {
+                            TextButton(
+                                onClick = {
+                                    editingProduct = product
+                                    name = product.name
+                                    rate = product.defaultRate.toString()
+                                }
+                            ) {
+                                Text("Edit")
+                            }
+
+                            TextButton(
+                                onClick = {
+                                    viewModel.deleteProduct(product)
+
+                                    if (editingProduct?.id == product.id) {
+                                        editingProduct = null
+                                        name = ""
+                                        rate = ""
+                                    }
+                                }
+                            ) {
+                                Text("Delete")
+                            }
+                        }
                     }
                 }
             }
