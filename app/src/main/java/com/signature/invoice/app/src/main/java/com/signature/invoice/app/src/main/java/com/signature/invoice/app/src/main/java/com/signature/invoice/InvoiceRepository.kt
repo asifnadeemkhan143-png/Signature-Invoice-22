@@ -37,4 +37,16 @@ class InvoiceRepository(
 
     suspend fun saveShop(shop: ShopEntity) =
         shopDao.insert(shop)
+
+    suspend fun updateProduct(product: ProductEntity) =
+        productDao.update(product)
+
+    suspend fun deleteProduct(product: ProductEntity) =
+        productDao.delete(product)
+
+    suspend fun updateShop(shop: ShopEntity) =
+        shopDao.update(shop)
+
+    suspend fun deleteShop(shop: ShopEntity) =
+        shopDao.delete(shop)
 }
